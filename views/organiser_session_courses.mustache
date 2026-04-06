@@ -1,0 +1,25 @@
+{{> head}}
+{{> header}}
+
+<h1>Session Management</h1>
+
+<p>Select a course to manage its sessions.</p>
+
+<div class="cards">
+  {{#courses}}
+    <article class="card">
+      <h2>{{title}}</h2>
+      <p class="muted">Level: {{level}} • Type: {{type}}</p>
+      <p class="muted">Sessions: {{sessionsCount}}</p>
+      <p><a class="btn" href="/organiser/courses/{{id}}/sessions">Manage Sessions</a></p>
+    </article>
+  {{/courses}}
+
+  {{^courses}}
+    <p>No courses available.</p>
+  {{/courses}}
+</div>
+
+<p><a href="/organiser">Back to dashboard</a></p>
+
+{{> footer}}

@@ -73,12 +73,13 @@ import mustacheExpress from "mustache-express";
 import path from "path";
 import { fileURLToPath } from "url";
 
-// import authRoutes from './routes/auth.js';
+import authRoutes from './routes/auth.js';
 import courseRoutes from "./routes/courses.js";
 import sessionRoutes from "./routes/sessions.js";
 import bookingRoutes from "./routes/bookings.js";
 import viewRoutes from "./routes/views.js";
-import { attachDemoUser } from "./middlewares/demoUser.js";
+import organiserRoutes from "./routes/organiser.js";
+import { attachCurrentUser } from "./middlewares/auth.js";
 import { initDb } from "./models/_db.js";
 
 dotenv.config();
@@ -105,16 +106,19 @@ app.use(cookieParser());
 app.use("/static", express.static(path.join(__dirname, "public")));
 
 // Demo user
-app.use(attachDemoUser);
+//app.use(attachDemoUser);
 
 // Health
 app.get("/health", (req, res) => res.json({ ok: true }));
 
 // JSON API routes
 // app.use('/auth', authRoutes);
-app.use("/courses", courseRoutes);
-app.use("/sessions", sessionRoutes);
-app.use("/bookings", bookingRoutes);
+app.use("/api/courses", courseRoutes);
+app.use("/api/sessions", sessionRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use(attachCurrentUser);
+app.use("/", authRoutes);
+app.use("/", organiserRoutes);
 
 // SSR view routes
 app.use("/", viewRoutes);

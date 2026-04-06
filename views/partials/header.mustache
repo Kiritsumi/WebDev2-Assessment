@@ -1,13 +1,32 @@
 <header class="site-header">
   <div class="wrap">
-    🧘 Yoga Studio
-    <nav>
-      <a> hrefs</a>
-    </nav>
-    {{#user}}
-    <div class="user">
-      Signed in as <strong>{{ name }}</strong>
+    <div class="site-brand">
+      <a href="/">🧘 Yoga Studio</a>
     </div>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/courses">Courses</a>
+
+      {{#isOrganiser}}
+        <a href="/organiser">Organiser Dashboard</a>
+      {{/isOrganiser}}
+
+      {{#user}}
+        <a href="/logout">Logout</a>
+      {{/user}}
+
+      {{^user}}
+        <a href="/login">Login</a>
+      {{/user}}
+    </nav>
+
+    {{#user}}
+      <div class="user">
+        Signed in as <strong>{{name}}</strong>
+      </div>
     {{/user}}
   </div>
 </header>
+
+<main class="wrap">

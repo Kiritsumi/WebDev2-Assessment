@@ -1,0 +1,56 @@
+{{> head}}
+{{> header}}
+
+<h1>Add Course</h1>
+
+<form method="post" action="/organiser/courses/new">
+  <div>
+    <label for="title">Title</label>
+    <input id="title" name="title" type="text" required />
+  </div>
+
+  <div>
+    <label for="level">Level</label>
+    <select id="level" name="level" required>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="type">Type</label>
+    <select id="type" name="type" required>
+      <option value="WEEKLY_BLOCK">Weekly block</option>
+      <option value="WEEKEND_WORKSHOP">Weekend workshop</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4" required></textarea>
+  </div>
+
+  <div>
+    <label for="startDate">Start date</label>
+    <input id="startDate" name="startDate" type="date" required />
+  </div>
+
+  <div>
+    <label for="endDate">End date</label>
+    <input id="endDate" name="endDate" type="date" required />
+  </div>
+
+  <div>
+    <label>
+      <input type="checkbox" name="allowDropIn" />
+      Allow drop-in booking
+    </label>
+  </div>
+
+  <button type="submit">Create Course</button>
+</form>
+
+<p><a href="/organiser">Back to dashboard</a></p>
+
+{{> footer}}

@@ -1,20 +1,43 @@
-
 {{> head}}
 {{> header}}
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Find your next class</h1>
+    <p class="muted">
+      Discover yoga, mindfulness, and fitness sessions tailored to your level.
+    </p>
+  </div>
+</section>
+
 <h1>Upcoming Courses</h1>
 
 <div class="cards">
   {{#courses}}
-  <article class="card">
-    <h2>/courses/{{title}}</a></h2>
-    <p class="muted">
-      Level: {{level}} • Type: {{type}} {{#allowDropIn}}• Drop-in OK{{/allowDropIn}}
-    </p>
-    <p>{{description}}</p>
-    <p class="muted">Dates: {{startDate}}  {{endDate}}</p>
-    <p class="muted">Next session: {{nextSession}} • Sessions: {{sessionsCount}}</p>
-    <p>/courses/View &amp; Book</a></p>
-  </article>
+    <article class="card">
+      <h2>
+        <a href="/courses/{{id}}">{{title}}</a>
+      </h2>
+
+      <p class="muted">
+        Level: {{level}} • Type: {{type}}
+        {{#allowDropIn}} • Drop-in OK{{/allowDropIn}}
+      </p>
+
+      <p>{{description}}</p>
+
+      <p class="muted">
+        Dates: {{startDate}} – {{endDate}}
+      </p>
+
+      <p class="muted">
+        Next session: {{nextSession}} • Sessions: {{sessionsCount}}
+      </p>
+
+      <p>
+        <a class="btn" href="/courses/{{id}}">View &amp; Book</a>
+      </p>
+    </article>
   {{/courses}}
 
   {{^courses}}
@@ -23,4 +46,3 @@
 </div>
 
 {{> footer}}
-``

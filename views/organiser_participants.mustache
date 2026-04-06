@@ -1,0 +1,39 @@
+{{> head}}
+{{> header}}
+
+<h1>Participant List</h1>
+
+<p><strong>Course:</strong> {{course.title}}</p>
+<p><strong>Session start:</strong> {{session.start}}</p>
+<p><strong>Session end:</strong> {{session.end}}</p>
+<p><strong>Capacity:</strong> {{session.capacity}}</p>
+<p><strong>Booked count:</strong> {{session.booked}}</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#participants}}
+      <tr>
+        <td>{{name}}</td>
+        <td>{{email}}</td>
+        <td>{{status}}</td>
+      </tr>
+    {{/participants}}
+
+    {{^participants}}
+      <tr>
+        <td colspan="3">No participants booked for this session yet.</td>
+      </tr>
+    {{/participants}}
+  </tbody>
+</table>
+
+<p><a href="/organiser/courses/{{course._id}}/sessions">Back to Manage Sessions</a></p>
+
+{{> footer}}

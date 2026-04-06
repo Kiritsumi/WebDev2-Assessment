@@ -12,6 +12,13 @@ export const SessionModel = {
   async findById(id) {
     return sessionsDb.findOne({ _id: id });
   },
+  async updateById(id, updates) {
+  await sessionsDb.update({ _id: id }, { $set: updates });
+  return sessionsDb.findOne({ _id: id });
+  },
+  async deleteById(id) {
+  return sessionsDb.remove({ _id: id }, {});
+  },
   async incrementBookedCount(id, delta = 1) {
     const s = await this.findById(id);
     if (!s) throw new Error('Session not found');

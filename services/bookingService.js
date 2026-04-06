@@ -12,12 +12,14 @@ export async function bookCourseForUser(userId, courseId) {
   const sessions = await SessionModel.listByCourse(courseId);
   if (sessions.length === 0) throw new Error("Course has no sessions");
 
-  let status = "CONFIRMED";
-  if (!canReserveAll(sessions)) {
-    status = "WAITLISTED";
-  } else {
-    for (const s of sessions) await SessionModel.incrementBookedCount(s._id, 1);
-  }
+if (!canReserveAll(sessions)) {
+  throw new Error("One or more sessions in this course are full");
+}
+
+const status = "CONFIRMED";
+for (const s of sessions) {
+  await SessionModel.incrementBookedCount(s._id, 1);
+}
 
   return BookingModel.create({
     userId,
@@ -40,12 +42,12 @@ export async function bookSessionForUser(userId, sessionId) {
     throw err;
   }
 
-  let status = "CONFIRMED";
-  if ((session.bookedCount ?? 0) >= (session.capacity ?? 0)) {
-    status = "WAITLISTED";
-  } else {
-    await SessionModel.incrementBookedCount(session._id, 1);
-  }
+ if ((session.bookedCount ?? 0) >= (session.capacity ?? 0)) {
+  throw new Error("Session is full");
+}
+
+const status = "CONFIRMED";
+await SessionModel.incrementBookedCount(session._id, 1);
 
   return BookingModel.create({
     userId,

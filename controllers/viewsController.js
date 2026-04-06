@@ -44,7 +44,11 @@ export const homePage = async (req, res, next) => {
         };
       })
     );
-    res.render("home", { title: "Yoga Courses", courses: cards });
+    res.render("home", {
+  title: "Yoga Courses",
+  courses: cards,
+  year: new Date().getFullYear(),
+});
   } catch (err) {
     next(err);
   }
@@ -61,16 +65,18 @@ export const courseDetailPage = async (req, res, next) => {
 
     const sessions = await SessionModel.listByCourse(courseId);
     const rows = sessions.map((s) => ({
-      id: s._id,
-      start: fmtDate(s.startDateTime),
-      end: fmtDate(s.endDateTime),
-      capacity: s.capacity,
-      booked: s.bookedCount ?? 0,
-      remaining: Math.max(0, (s.capacity ?? 0) - (s.bookedCount ?? 0)),
-    }));
+  id: s._id,
+  start: fmtDate(s.startDateTime),
+  end: fmtDate(s.endDateTime),
+  capacity: s.capacity,
+  booked: s.bookedCount ?? 0,
+  remaining: Math.max(0, (s.capacity ?? 0) - (s.bookedCount ?? 0)),
+  allowDropIn: course.allowDropIn,
+}));
 
     res.render("course", {
       title: course.title,
+      year: new Date().getFullYear(),
       course: {
         id: course._id,
         title: course.title,
@@ -94,9 +100,11 @@ export const postBookCourse = async (req, res, next) => {
     const booking = await bookCourseForUser(req.user._id, courseId);
     res.redirect(`/bookings/${booking._id}?status=${booking.status}`);
   } catch (err) {
-    res
-      .status(400)
-      .render("error", { title: "Booking failed", message: err.message });
+    res.status(400).render("error", {
+      title: "Booking failed",
+      message: err.message,
+      year: new Date().getFullYear(),
+    });
   }
 };
 
@@ -110,7 +118,12 @@ export const postBookSession = async (req, res, next) => {
       err.code === "DROPIN_NOT_ALLOWED"
         ? "Drop-ins are not allowed for this course."
         : err.message;
-    res.status(400).render("error", { title: "Booking failed", message });
+
+    res.status(400).render("error", {
+      title: "Booking failed",
+      message,
+      year: new Date().getFullYear(),
+    });
   }
 };
 
@@ -121,10 +134,15 @@ export const bookingConfirmationPage = async (req, res, next) => {
     if (!booking)
       return res
         .status(404)
-        .render("error", { title: "Not found", message: "Booking not found" });
+        .render("error", {
+          title: "Not found",
+          message: "Booking not found",
+          year: new Date().getFullYear(),
+        });
 
     res.render("booking_confirmation", {
       title: "Booking confirmation",
+      year: new Date().getFullYear(),
       booking: {
         id: booking._id,
         type: booking.type,

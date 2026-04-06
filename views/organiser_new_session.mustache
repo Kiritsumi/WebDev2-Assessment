@@ -1,0 +1,39 @@
+{{> head}}
+{{> header}}
+
+<h1>Add Session</h1>
+
+<p>Course: <strong>{{course.title}}</strong></p>
+
+<form method="post" action="/organiser/courses/{{course._id}}/sessions/new">
+  <div>
+    <label for="startDate">Start date</label>
+    <input id="startDate" name="startDate" type="date" required />
+  </div>
+
+  <div>
+    <label for="startTime">Start time</label>
+    <input id="startTime" name="startTime" type="time" required />
+  </div>
+
+  <div>
+    <label for="endDate">End date</label>
+    <input id="endDate" name="endDate" type="date" required />
+  </div>
+
+  <div>
+    <label for="endTime">End time</label>
+    <input id="endTime" name="endTime" type="time" required />
+  </div>
+
+  <div>
+    <label for="capacity">Capacity</label>
+    <input id="capacity" name="capacity" type="number" min="1" required />
+  </div>
+
+  <button type="submit">Create Session</button>
+</form>
+
+<p><a href="/organiser/courses">Back to Manage Courses</a></p>
+
+{{> footer}}

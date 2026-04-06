@@ -35,10 +35,37 @@ async function ensureDemoStudent() {
     student = await UserModel.create({
       name: "Fiona",
       email: "fiona@student.local",
+      password: "password123",
       role: "student",
     });
   }
   return student;
+}
+
+async function ensureDemoOrganiser() {
+  let organiser = await UserModel.findByEmail("admin@yoga.local");
+  if (!organiser) {
+    organiser = await UserModel.create({
+      name: "Admin",
+      email: "admin@yoga.local",
+      password: "admin123",
+      role: "organiser",
+    });
+  }
+  return organiser;
+}
+
+async function ensureTestUser() {
+  let user = await UserModel.findByEmail("test@user.local");
+  if (!user) {
+    user = await UserModel.create({
+      name: "Test User",
+      email: "test@user.local",
+      password: "test123",
+      role: "student",
+    });
+  }
+  return user;
 }
 
 async function createWeekendWorkshop() {
@@ -143,6 +170,14 @@ async function run() {
 
   console.log("Creating demo student…");
   const student = await ensureDemoStudent();
+  await ensureTestUser();
+  const organiser = await ensureDemoOrganiser();
+  console.log("Organiser email      : admin@yoga.local");
+  console.log("Organiser password   : admin123");
+  console.log("Student email        : fiona@student.local");
+  console.log("Student password     : password123");
+  
+  
 
   console.log("Creating weekend workshop…");
   const w = await createWeekendWorkshop();

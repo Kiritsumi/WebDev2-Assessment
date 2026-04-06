@@ -1,0 +1,39 @@
+{{> head}}
+{{> header}}
+
+<h1>Edit Session</h1>
+
+<p>Course: <strong>{{course.title}}</strong></p>
+
+<form method="post" action="/organiser/sessions/{{session.id}}/edit">
+  <div>
+    <label for="startDate">Start date</label>
+    <input id="startDate" name="startDate" type="date" value="{{session.startDate}}" required />
+  </div>
+
+  <div>
+    <label for="startTime">Start time</label>
+    <input id="startTime" name="startTime" type="time" value="{{session.startTime}}" required />
+  </div>
+
+  <div>
+    <label for="endDate">End date</label>
+    <input id="endDate" name="endDate" type="date" value="{{session.endDate}}" required />
+  </div>
+
+  <div>
+    <label for="endTime">End time</label>
+    <input id="endTime" name="endTime" type="time" value="{{session.endTime}}" required />
+  </div>
+
+  <div>
+    <label for="capacity">Capacity</label>
+    <input id="capacity" name="capacity" type="number" min="1" value="{{session.capacity}}" required />
+  </div>
+
+  <button type="submit">Update Session</button>
+</form>
+
+<p><a href="/organiser/courses/{{session.courseId}}/sessions">Back to Manage Sessions</a></p>
+
+{{> footer}}
